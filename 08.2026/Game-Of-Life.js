@@ -160,7 +160,7 @@ function saveNet(net) {
 function loadNet(savedNet) {
     let rows = savedNet.split("|");
     let net = [];
-
+    
     for (let r = 0; r < rows.length; r++) {
         net.push([]);
 

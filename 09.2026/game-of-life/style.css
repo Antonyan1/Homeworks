@@ -1,0 +1,65 @@
+body {
+    background-color: #051e29;
+    padding: 0px;
+    margin: 0px;
+}
+#title {
+    color: lightblue;
+    font-family: Arial;
+    padding: 0px;
+    margin-left: 20px;
+    margin-bottom: 15px;
+    margin-top: 20px;
+}
+#game {
+    background-color: gray;
+    width: 1278px;
+    height: 382px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(40, 30px);
+    grid-template-rows: repeat(12, 30px);
+    gap: 2px;
+    outline: 4px solid gray;
+}
+#game div {
+    background-color: rgb(69, 69, 69);
+}
+#bottomControlButtons {
+    display: flex;
+    justify-content: center;
+}
+#bottomControlButtons button {
+    margin-left: 50px;
+    margin-right: 50px;
+    margin-top: 12px;
+    background-color: #102f3e;
+    color: #c0dce8;
+    border: 1px solid #517589;
+    height: 60px;
+    width: 200px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 28px;
+}
+#bottomControlButtons button:hover {
+    background-color: #1b4558;
+    border-color: lightblue;
+}
+#bottomControlButtons #startButton {
+    background-color: #a5dfed;
+    color: #09232e;
+    border-color: #a5dfed;
+}
+#bottomControlButtons #clearButton {
+    color: #e6a4a4;
+    border-color: #b66c6c;
+}
+#bottomControlButtons #startButton:hover {
+    background-color: #c0eff7;
+}
+
+#bottomControlButtons #clearButton:hover {
+    background-color: #402c35;
+}
