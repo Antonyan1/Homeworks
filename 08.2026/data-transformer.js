@@ -52,7 +52,8 @@ function addTotal(sales) {
 }
 
 function formatForReport(sales) {
-    let result = sales.map(function(sale) {
+    let salesTotal = addTotal(sales)
+    let result = salesTotal.map(function(sale) {
         return sale.product + " — " + sale.quantity + " шт. — $" + sale.total;
     });
     return result;
@@ -74,10 +75,45 @@ function averagePrice(sales) {
     let result = sum / sales.length;
     return result;
 }
-console.log(filterByCategory(sales, "Electronics"));
-console.log(filterByPriceRange(sales, 200, 600));
-console.log(filterByDate(sales, "2025-01-08", "2025-01-18"));
-console.log(addTotal(sales));
-console.log(formatForReport(addTotal(sales)));
-console.log(totalRevenue(sales));
-console.log(averagePrice(sales));
+function bestSeller(sales) {
+    let totalSells = addTotal(sales);
+    let result = totalSells.reduce(function(best, current) {
+        if (best.total < current.total) {
+            best = current;
+        }
+        return best;
+    },totalSells[0] )
+    return result
+}
+
+function categorySummary(sales) {
+    let result = sales.reduce(function(summary, sale) {
+        if (summary[sale.category] === undefined) {
+            summary[sale.category] = {items: 0, revenue: 0 };
+        }
+        summary[sale.category].items++
+        summary[sale.category].revenue = summary[sale.category].revenue + sale.price * sale.quantity;
+
+        return summary;
+    }, {} );
+    return result;
+}
+
+function createFilter(key, value) {
+    return function(sale) {
+        if (key === "category") {
+            return sale[key] === value;
+        } else if (key === "price") {
+            return sale[key] >= value;
+        } else if (key === "total") {
+            return sale[key] > value;
+        }
+    };
+}
+
+let electronics = filterByCategory(sales, "Electronics");
+let withTotal = addTotal(electronics);
+let expensive = withTotal.filter(createFilter("total", 3000));
+let report = formatForReport(expensive);
+
+console.log(report);
