@@ -1,18 +1,21 @@
 function createBook(title, author, year) {
-    let booksInfo = {
+    let bookInfo = {
         title: title,
         author: author,
         year: year,
-        available: true
+        available: true,
+        history: []
     }
     
-    return booksInfo;
+    return bookInfo;
 }
 
 function borrowBook(book, readerName) {
     if (book.available === true) {
         book.available = false;
         book.readerName = readerName;
+        book.history.push(readerName);
+        return "book is yours"
     } else {
         return "book is not available";
     }
@@ -22,6 +25,7 @@ function returnBook(book) {
     if (book.available === false) {
         book.available = true;
         book.readerName = null;
+        return "Book successfully returned";
     } else {
         return "This book has not been borrowed";
     }
@@ -32,13 +36,9 @@ function describeBook(book) {
 }
 
 function findByAuthor(books, author) {
-    let bookWithSameAuthor = []
-    for (let booksI = 0; booksI < books.length; booksI++) {
-        if (books[booksI].author === author) {
-            bookWithSameAuthor.push(books[booksI]);
-        }
-    }
-    return bookWithSameAuthor;
+    return books.filter(function(book) {
+        return book.author === author;
+    }) 
 }
 
 let books = [
@@ -65,3 +65,6 @@ console.log(describeBook(books[1]));
 
 console.log(findByAuthor(books, "Tolkien"));
 console.log(findByAuthor(books, "Unknown"));
+
+borrowBook(books[0], "Alex");
+console.log(books[0].history);
