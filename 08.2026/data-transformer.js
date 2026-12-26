@@ -52,9 +52,12 @@ function addTotal(sales) {
 }
 
 function formatForReport(sales) {
-    let salesTotal = addTotal(sales)
-    let result = salesTotal.map(function(sale) {
-        return sale.product + " — " + sale.quantity + " шт. — $" + sale.total;
+    let result = sales.map(function(sale) {
+        let total = sale.total;
+        if (total === undefined) {
+            total = sale.price * sale.quantity;
+        }
+        return sale.product + " — " + sale.quantity + " шт. — $" + total;
     });
     return result;
 }
@@ -101,19 +104,21 @@ function categorySummary(sales) {
 
 function createFilter(key, value) {
     return function(sale) {
-        if (key === "category") {
+        if(typeof value === "string") {
             return sale[key] === value;
-        } else if (key === "price") {
+        } else if (typeof value === "number") {
             return sale[key] >= value;
-        } else if (key === "total") {
-            return sale[key] > value;
         }
     };
 }
 
 let electronics = filterByCategory(sales, "Electronics");
 let withTotal = addTotal(electronics);
-let expensive = withTotal.filter(createFilter("total", 3000));
+
+let expensive = withTotal.filter(function(sale) {
+    return sale.total > 3000;
+});
+
 let report = formatForReport(expensive);
 
 console.log(report);
